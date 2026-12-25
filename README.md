@@ -72,32 +72,6 @@ runs the jar:
 The build also runs `spotlessApply`, so formatting is normalized as part of
 every compile and any formatting drift is corrected automatically.
 
-## Project structure
-
-```
-settings.gradle            # Gradle settings (root project: JavaTemperatureConverter)
-gradle/libs.versions.toml  # Version catalog for dependencies
-libs/
-  jlibutils-0.0.1.jar      # Bundled helper (provides SystemInfo.vendor())
-app/
-  build.gradle             # Application, Shadow, Spotless plugin configuration
-  src/main/java/dev/project516/JavaTemperatureConverter/
-    Main.java               # Entry point; prints vendor and starts the loop
-    Runtime.java            # Read-evaluate loop for direction and value
-    ConvertTemp.java        # Celsius <-> Fahrenheit conversion math
-    Text.java               # Instruction prompt text
-```
-
-## Continuous integration
-
-- `.github/workflows/gradle.yml`: builds the project and submits the
-  dependency graph on every push and pull request to `master`.
-- `.github/workflows/release.yml`: builds the `app-all.jar` and uploads
-  it as an asset whenever a GitHub release is created.
-- `.github/workflows/javadoc.yml`: generates Javadoc and deploys it to
-  GitHub Pages.
-- `.github/dependabot.yml`: scheduled checks for dependency updates.
-
 ## Documentation
 
 The online Javadoc published from CI is available at
